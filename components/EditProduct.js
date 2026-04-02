@@ -3,16 +3,14 @@ import axios from 'axios';
 import { useParams, useNavigate } from 'react-router-dom';
 
 function EditProduct() {
-    // 1. استخراج الـ id من الرابط (مثلاً /edit/5)
+
     const { id } = useParams();
     const navigate = useNavigate();
 
-    // 2. تعريف الـ States للبيانات
     const [name, setName] = useState('');
     const [price, setPrice] = useState('');
     const [description, setDescription] = useState('');
 
-    // 3. جلب بيانات المنتج القديمة أول ما الصفحة تحمل
     useEffect(() => {
         axios.get(`http://127.0.0.1:8000/api/products/${id}`)
             .then(res => {
@@ -23,16 +21,15 @@ function EditProduct() {
             .catch(err => console.error("Error fetching product:", err));
     }, [id]);
 
-    // 4. دالة حفظ التعديلات (Update)
     const handleUpdate = (e) => {
         e.preventDefault();
         const updatedData = { name, price, description };
 
-        // بنبعت طلب PUT للـ Backend زي ما عملنا في الـ Route
+   
         axios.put(`http://127.0.0.1:8000/api/products/${id}`, updatedData)
             .then(() => {
                 alert("Product Updated Successfully! ✨");
-                navigate('/'); // الرجوع للرئيسية بعد التعديل
+                navigate('/'); 
             })
             .catch(err => console.error("Error updating product:", err));
     };

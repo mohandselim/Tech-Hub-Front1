@@ -3,7 +3,7 @@ import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
 
 function AddProduct() {
-    // 1. تعريف الـ States لجميع حقول الفورم
+   
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
     const [price, setPrice] = useState('');
@@ -15,7 +15,7 @@ function AddProduct() {
     const navigate = useNavigate(); // للانتقال بين الصفحات
 
     // قائمة الأقسام المقترحة (لجعل الاختيار أسهل للمستخدم)
-    const categories = ['Laptops', 'Phones', 'Accessories', 'Audio', 'Watches'];
+    const categories = ['Laptops', 'Phones', 'Watches'];
 
     // 2. دالة التعامل مع إرسال الفورم (Submit)
     const handleSubmit = async (e) => {

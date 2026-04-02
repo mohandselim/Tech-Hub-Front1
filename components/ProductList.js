@@ -27,7 +27,7 @@ function ProductList({ addToCart, category }) {
     }
   };
 
-  // 3. منطق الفلترة (مع حماية الاسم)
+ 
   const filteredProducts = products.filter(product => {
     if (category === 'All') return true;
     if (!product || !product.name) return false;
